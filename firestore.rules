@@ -1,0 +1,238 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(id) {
+      return id is string && id.size() >= 2 && id.size() <= 64 && id.matches('^[a-z0-9][a-z0-9\\-]*$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'thedarkknight4564@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSafeUrlOrEmpty(val) {
+      return val is string && val.size() <= 500 && (
+        val == '' ||
+        val.matches('^https://.*') ||
+        val.matches('^/[a-zA-Z0-9_./\\-]+$')
+      );
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // Entity Validation Blueprints
+    function isValidTool(data, toolId) {
+      return data.keys().hasAll([
+        'id', 'title', 'version', 'tagline', 'category', 'utilityType',
+        'languages', 'tags', 'platforms', 'runtime',
+        'downloadUrl', 'repoUrl', 'fileSize', 'sha256',
+        'plainSummary', 'technicalSummary', 'reviewerTakeaways', 'architectureSteps',
+        'baseCommand', 'cliCommand', 'flags', 'benchmarks', 'snippets',
+        'simPresetLabel', 'simCommand', 'simLogs',
+        'published', 'authorId', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'title', 'version', 'tagline', 'category', 'utilityType',
+        'languages', 'tags', 'platforms', 'runtime',
+        'downloadUrl', 'repoUrl', 'fileSize', 'sha256',
+        'plainSummary', 'technicalSummary', 'reviewerTakeaways', 'architectureSteps',
+        'baseCommand', 'cliCommand', 'flags', 'benchmarks', 'snippets',
+        'simPresetLabel', 'simCommand', 'simLogs',
+        'published', 'authorId', 'createdAt', 'updatedAt'
+      ]) &&
+      data.id == toolId &&
+      isValidSlug(data.id) &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+      data.version is string && data.version.size() >= 1 && data.version.size() <= 32 &&
+      data.tagline is string && data.tagline.size() >= 5 && data.tagline.size() <= 240 &&
+      data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+      data.utilityType is string && data.utilityType.size() >= 2 && data.utilityType.size() <= 60 &&
+      data.languages is list && data.languages.size() >= 1 && data.languages.size() <= 8 && data.languages[0] is string &&
+      isBoundedStringList(data.tags, 10) &&
+      isBoundedStringList(data.platforms, 5) &&
+      data.runtime is string && data.runtime.size() >= 1 && data.runtime.size() <= 120 &&
+      isSafeUrlOrEmpty(data.downloadUrl) &&
+      isSafeUrlOrEmpty(data.repoUrl) &&
+      data.fileSize is string && data.fileSize.size() <= 40 &&
+      data.sha256 is string && data.sha256.size() <= 128 &&
+      data.plainSummary is string && data.plainSummary.size() >= 10 && data.plainSummary.size() <= 2000 &&
+      data.technicalSummary is string && data.technicalSummary.size() >= 10 && data.technicalSummary.size() <= 3000 &&
+      isBoundedStringList(data.reviewerTakeaways, 6) &&
+      isBoundedStringList(data.architectureSteps, 8) &&
+      data.baseCommand is string && data.baseCommand.size() >= 1 && data.baseCommand.size() <= 120 &&
+      data.cliCommand is string && data.cliCommand.size() >= 1 && data.cliCommand.size() <= 400 &&
+      data.flags is list && data.flags.size() <= 16 &&
+      data.benchmarks is list && data.benchmarks.size() <= 6 &&
+      data.snippets is map && data.snippets.keys().size() <= 8 &&
+      data.simPresetLabel is string && data.simPresetLabel.size() <= 60 &&
+      data.simCommand is string && data.simCommand.size() <= 400 &&
+      data.simLogs is list && data.simLogs.size() <= 12 &&
+      data.published is bool &&
+      data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'email', 'provider', 'bookmarks', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'uid', 'displayName', 'email', 'provider', 'bookmarks', 'createdAt', 'updatedAt'
+      ]) &&
+      data.uid == userId &&
+      data.displayName is string && data.displayName.size() <= 100 &&
+      data.email is string && data.email.size() <= 200 &&
+      data.provider in ['google.com', 'github.com', 'password'] &&
+      isBoundedStringList(data.bookmarks, 100) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data, inquiryId) {
+      return data.keys().hasAll([
+        'id', 'authorId', 'name', 'email', 'inquiryType',
+        'utility', 'language', 'message', 'status', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'authorId', 'name', 'email', 'inquiryType',
+        'utility', 'language', 'message', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.id == inquiryId &&
+      isValidId(data.id) &&
+      data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 &&
+      data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 200 &&
+      data.inquiryType in [
+        'Feature / Tool Request',
+        'Documentation Clarification',
+        'CLI Flag / Bug Report',
+        'Security Architecture Review'
+      ] &&
+      data.utility is string && data.utility.size() >= 1 && data.utility.size() <= 100 &&
+      data.language in ['CLI / Bash', 'Rust', 'Python', 'C++', 'TypeScript'] &&
+      data.message is string && data.message.size() >= 15 && data.message.size() <= 600 &&
+      data.status in ['open', 'reviewed', 'resolved'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // 1. Tools Catalog (/tools/{toolId})
+    match /tools/{toolId} {
+      allow get: if isValidSlug(toolId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isVerified() &&
+        isValidSlug(toolId) &&
+        isValidTool(incoming(), toolId) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidSlug(toolId) &&
+        isValidTool(incoming(), toolId) &&
+        incoming().id == existing().id &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'version', 'tagline', 'category', 'utilityType',
+          'languages', 'tags', 'platforms', 'runtime',
+          'downloadUrl', 'repoUrl', 'fileSize', 'sha256',
+          'plainSummary', 'technicalSummary', 'reviewerTakeaways', 'architectureSteps',
+          'baseCommand', 'cliCommand', 'flags', 'benchmarks', 'snippets',
+          'simPresetLabel', 'simCommand', 'simLogs', 'published', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isVerified() && isValidSlug(toolId) && isAdmin();
+    }
+
+    // 2. Private User Profiles & Synced Bookmarks (/users/{userId})
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'provider', 'bookmarks', 'updatedAt'])) ||
+          isAdmin()
+        );
+      allow delete: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    // 3. User Inquiries & Tool Requests (/inquiries/{inquiryId})
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isSignedIn() && (existing().authorId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().authorId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming(), inquiryId) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().status == 'open' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming(), inquiryId) &&
+        incoming().id == existing().id &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(inquiryId) && (existing().authorId == request.auth.uid || isAdmin());
+    }
+
+    // 4. Immutable RBAC Admin Allowlist (/admins/{userId})
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+  }
+}

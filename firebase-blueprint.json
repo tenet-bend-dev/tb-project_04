@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "Tool": {
+      "title": "Tool",
+      "description": "A published systems, fixing, modding, or CLI utility with full dual-audience documentation, download metadata, flags, benchmarks, and syntax-highlighted snippets.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "URL-safe slug identifier matching the document ID.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9\\-]*$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Display name of the utility.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "version": {
+          "type": "string",
+          "description": "Semantic version tag (e.g., v1.2.0).",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Concise one-sentence summary of what the tool does.",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "description": "Primary catalog category.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "utilityType": {
+          "type": "string",
+          "description": "Utility classification type.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "languages": {
+          "type": "array",
+          "description": "Up to 8 supported programming/CLI languages."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 concise filter tags."
+        },
+        "platforms": {
+          "type": "array",
+          "description": "Up to 5 supported OS platforms (Windows, Linux, macOS, Cross-Platform, Web)."
+        },
+        "runtime": {
+          "type": "string",
+          "description": "Target runtime environment or binary dependency.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "downloadUrl": {
+          "type": "string",
+          "description": "Optional HTTPS or relative download URL for the binary/release.",
+          "maxLength": 500
+        },
+        "repoUrl": {
+          "type": "string",
+          "description": "Optional HTTPS URL to source repository or release notes.",
+          "maxLength": 500
+        },
+        "fileSize": {
+          "type": "string",
+          "description": "Optional formatted package size (e.g., 12.4 MB).",
+          "maxLength": 40
+        },
+        "sha256": {
+          "type": "string",
+          "description": "Optional SHA-256 verification checksum.",
+          "maxLength": 128
+        },
+        "plainSummary": {
+          "type": "string",
+          "description": "Plain-English overview for non-technical reviewers.",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "technicalSummary": {
+          "type": "string",
+          "description": "Technical architecture summary for engineers.",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "reviewerTakeaways": {
+          "type": "array",
+          "description": "Up to 6 concise non-technical takeaways."
+        },
+        "architectureSteps": {
+          "type": "array",
+          "description": "Up to 8 ordered execution lifecycle steps."
+        },
+        "baseCommand": {
+          "type": "string",
+          "description": "Base CLI executable and subcommand prefix.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "cliCommand": {
+          "type": "string",
+          "description": "Full default example CLI command.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "flags": {
+          "type": "array",
+          "description": "Up to 16 structured flag definitions for the Live CLI Flag Builder."
+        },
+        "benchmarks": {
+          "type": "array",
+          "description": "Up to 6 benchmark comparison entries."
+        },
+        "snippets": {
+          "type": "object",
+          "description": "Map of language name to source code snippet text."
+        },
+        "simPresetLabel": {
+          "type": "string",
+          "description": "Short label displayed on simulator preset button.",
+          "maxLength": 60
+        },
+        "simCommand": {
+          "type": "string",
+          "description": "Default command executed by the simulator preset.",
+          "maxLength": 400
+        },
+        "simLogs": {
+          "type": "array",
+          "description": "Up to 12 simulated terminal log entries."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the tool is publicly visible in the catalog."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the publishing admin.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the tool was published."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the tool was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "tagline",
+        "category",
+        "utilityType",
+        "languages",
+        "tags",
+        "platforms",
+        "runtime",
+        "downloadUrl",
+        "repoUrl",
+        "fileSize",
+        "sha256",
+        "plainSummary",
+        "technicalSummary",
+        "reviewerTakeaways",
+        "architectureSteps",
+        "baseCommand",
+        "cliCommand",
+        "flags",
+        "benchmarks",
+        "snippets",
+        "simPresetLabel",
+        "simCommand",
+        "simLogs",
+        "published",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile storing display metadata and synced saved tool bookmarks.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User account email (strictly private to owner and admin).",
+          "maxLength": 200
+        },
+        "provider": {
+          "type": "string",
+          "description": "Primary authentication provider ID.",
+          "enum": ["google.com", "github.com", "password"]
+        },
+        "bookmarks": {
+          "type": "array",
+          "description": "Up to 100 saved utility slug IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "provider", "bookmarks", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "User-submitted feedback, bug report, or tool request synced to Firestore for admin review.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Inquiry document ID.",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the submitting user.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Submitter name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Submitter contact email.",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "inquiryType": {
+          "type": "string",
+          "description": "Category of the inquiry.",
+          "enum": [
+            "Feature / Tool Request",
+            "Documentation Clarification",
+            "CLI Flag / Bug Report",
+            "Security Architecture Review"
+          ]
+        },
+        "utility": {
+          "type": "string",
+          "description": "Target utility title or General Platform.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred stack language context.",
+          "enum": ["CLI / Bash", "Rust", "Python", "C++", "TypeScript"]
+        },
+        "message": {
+          "type": "string",
+          "description": "Technical specification or feedback body.",
+          "minLength": 15,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "description": "Review workflow status.",
+          "enum": ["open", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last status update."
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "name",
+        "email",
+        "inquiryType",
+        "utility",
+        "language",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed allowlist record granting admin role to a Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/tools/{toolId}": {
+      "schema": { "$ref": "#/entities/Tool" },
+      "description": "Publicly readable catalog of admin-published tools and utilities."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and synced bookmarks, strictly isolated to owner and admin."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Authenticated user tool requests and bug reports; visible only to submitter and admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Immutable RBAC admin allowlist collection; client writes strictly denied."
+    }
+  }
+}

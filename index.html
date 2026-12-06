@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SysDoc Hub // Systems &amp; Developer Documentation Platform</title>
+    <meta
+      name="description"
+      content="High-contrast interactive technical documentation, utility release hub, CLI flag builder, code workbench, and inquiry portal for low-level systems and developer utilities."
+    />
+    <meta property="og:title" content="SysDoc Hub // Systems &amp; Developer Documentation Platform" />
+    <meta
+      property="og:description"
+      content="High-contrast interactive technical documentation, utility release hub, CLI flag builder, code workbench, and inquiry portal for low-level systems and developer utilities."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-viewport">Skip to main content</a>
+
+    <!-- TOP NAVIGATION BAR (3-Zone Contract) -->
+    <header class="topbar" role="banner">
+      <div class="topbar-brand-zone">
+        <button
+          type="button"
+          id="mobile-sidebar-btn"
+          class="icon-btn mobile-only"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="sidebar-nav"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#overview" class="brand-link" data-route="overview" aria-label="SysDoc Hub Home">
+          <img
+            src="/favicon.svg"
+            alt="SysDoc Hub emblem"
+            class="brand-emblem"
+            width="30"
+            height="30"
+          />
+          <span class="brand-title">SysDoc Hub</span>
+        </a>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link is-active" data-nav="overview" aria-current="page">Catalog</a>
+        <a href="#docs" class="nav-link" data-nav="docs">Docs</a>
+        <a href="#publish" class="nav-link" data-nav="publish">Publish</a>
+        <a href="#proposal" class="nav-link" data-nav="proposal">Proposal</a>
+        <a href="#inquiry" class="nav-link" data-nav="inquiry">Request</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="toggle-inspector-btn"
+          class="icon-btn"
+          aria-expanded="true"
+          aria-controls="inspector-panel"
+          title="Toggle CLI Simulator & Architecture Workbench"
+          aria-label="Toggle CLI Workbench"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="auth-trigger-btn" class="btn-primary">
+          Sign In
+        </button>
+
+        <!-- Authenticated Account Menu -->
+        <div id="account-menu-wrap" class="account-menu-wrap" hidden>
+          <button
+            type="button"
+            id="account-menu-btn"
+            class="account-trigger-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="account-dropdown"
+          >
+            <span id="account-avatar" class="account-avatar" aria-hidden="true">U</span>
+            <span id="account-label" class="account-label">Account</span>
+          </button>
+          <div id="account-dropdown" class="account-dropdown" role="menu" hidden>
+            <div class="account-dropdown-head">
+              <strong id="dropdown-user-name">User</strong>
+              <span id="dropdown-user-email" class="account-dropdown-sub">user@example.com</span>
+              <span id="dropdown-user-role" class="account-dropdown-role">Member</span>
+            </div>
+            <button type="button" id="dropdown-publish-btn" class="account-dropdown-item" role="menuitem">
+              Publish / Upload Studio
+            </button>
+            <button type="button" id="dropdown-saved-btn" class="account-dropdown-item" role="menuitem">
+              My Saved Tools
+            </button>
+            <button type="button" id="dropdown-signout-btn" class="account-dropdown-item is-danger" role="menuitem">
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- WORKBENCH SHELL -->
+    <div class="app-shell">
+      <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+      <!-- LEFT SIDEBAR: SEARCH, FACET FILTERS & INDEX -->
+      <aside id="sidebar-nav" class="sidebar" aria-label="Utility index and filters">
+        <!-- Mobile Section Links inside Drawer -->
+        <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+          <button type="button" class="mobile-nav-btn is-active" data-mobile-nav="overview">Catalog</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-nav="docs">Docs</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-nav="publish">Publish</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-nav="proposal">Proposal</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-nav="inquiry">Request</button>
+          <button type="button" id="mobile-auth-btn" class="mobile-nav-btn mobile-nav-auth">Sign In / Admin</button>
+        </nav>
+
+        <div class="sidebar-header">
+          <div class="sidebar-header-row">
+            <h2 class="sidebar-title">Utility Index</h2>
+            <button
+              type="button"
+              id="close-sidebar-btn"
+              class="icon-btn mobile-only"
+              aria-label="Close navigation drawer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Instant Search Input -->
+          <div class="search-field-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="search-input" class="sr-only">Search utilities, commands, flags, or tags</label>
+            <input
+              id="search-input"
+              type="search"
+              class="search-input"
+              placeholder="Search tools, flags, tags..."
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <!-- Multi-Facet Filters -->
+        <div class="filter-section">
+          <div class="filter-group">
+            <span class="filter-label">Language</span>
+            <div id="language-filters" class="segmented-grid" role="group" aria-label="Filter by programming language">
+              <!-- Populated by ES6 JS -->
+            </div>
+          </div>
+
+          <div class="filter-row-dual">
+            <div class="filter-group">
+              <label for="category-select" class="filter-label">Category</label>
+              <select id="category-select" class="filter-select">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="type-select" class="filter-label">Type</label>
+              <select id="type-select" class="filter-select">
+                <option value="all">All Types</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span class="filter-label">Tags &amp; Saved</span>
+              <div class="filter-inline-actions">
+                <button type="button" id="saved-only-btn" class="text-action-btn" aria-pressed="false">
+                  Saved (0)
+                </button>
+                <button type="button" id="reset-filters-btn" class="text-action-btn" hidden>
+                  Reset
+                </button>
+              </div>
+            </div>
+            <div id="tag-filters" class="tag-filter-grid" role="group" aria-label="Filter by tags">
+              <!-- Populated by ES6 JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtered Navigation List -->
+        <div class="sidebar-list-wrap">
+          <div class="sidebar-count-row">
+            <span id="sidebar-match-count" class="sidebar-count tabular-nums">0 utilities</span>
+          </div>
+          <nav id="utility-nav-list" class="utility-nav-list" aria-label="System utilities">
+            <!-- Populated by ES6 JS -->
+          </nav>
+        </div>
+      </aside>
+
+      <!-- MAIN DOCUMENT & PORTAL VIEWPORT -->
+      <main id="main-viewport" class="main-viewport" tabindex="-1">
+        <!-- 1. CATALOG OVERVIEW (Compact Hero so Cards are Immediately Visible Above the Fold) -->
+        <section id="overview-section" class="hub-overview" aria-labelledby="hub-heading">
+          <div class="hero-panel hero-compact">
+            <div class="hero-copy">
+              <p class="hero-kicker">Systems Utilities, Modding Tools &amp; CLI Documentation</p>
+              <h1 id="hub-heading" class="hero-title">
+                Publish, Document &amp; Test <span class="accent-text">System Utilities.</span>
+              </h1>
+              <p class="hero-subtitle">
+                Browse fixing tools, modding utilities, and low-level CLI binaries with dual-audience docs, live flag builders, syntax-highlighted snippets, and direct downloads.
+              </p>
+              <div class="hero-actions">
+                <button type="button" id="hero-explore-btn" class="btn-primary">
+                  Read Active Docs
+                </button>
+                <button type="button" id="hero-publish-btn" class="btn-secondary">
+                  + Publish a Tool
+                </button>
+                <button type="button" id="hero-simulator-btn" class="btn-secondary">
+                  Open Simulator
+                </button>
+              </div>
+            </div>
+
+            <dl class="hero-metrics" aria-label="Catalog summary">
+              <div class="metric-cell">
+                <dt>Published Tools</dt>
+                <dd id="metric-tools-count" class="tabular-nums">9</dd>
+              </div>
+              <div class="metric-cell">
+                <dt>Code Languages</dt>
+                <dd class="tabular-nums">5</dd>
+              </div>
+              <div class="metric-cell">
+                <dt>Cloud Live</dt>
+                <dd id="metric-cloud-count" class="tabular-nums">0</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Quick Category Bar + Sort for Instant Wayfinding -->
+          <div class="catalog-toolbar">
+            <div class="catalog-header">
+              <div>
+                <h2 class="section-heading">All Utilities &amp; Tools</h2>
+                <p id="catalog-filter-summary" class="section-subheading">
+                  Select any card to read documentation, configure CLI flags, or download releases.
+                </p>
+              </div>
+              <div class="catalog-view-actions">
+                <label for="catalog-sort-select" class="sr-only">Sort utilities</label>
+                <select id="catalog-sort-select" class="filter-select catalog-sort-select">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="alpha">Sort: Name (A–Z)</option>
+                  <option value="source">Sort: Cloud &amp; Drafts First</option>
+                </select>
+                <button type="button" id="quick-inquiry-link" class="text-action-btn">
+                  Request Tool &rarr;
+                </button>
+              </div>
+            </div>
+            <div id="quick-category-bar" class="quick-category-bar" role="group" aria-label="Quick category filter">
+              <!-- Populated by ES6 JS -->
+            </div>
+          </div>
+
+          <div id="utility-cards-grid" class="utility-cards-grid" aria-live="polite">
+            <!-- Populated by ES6 JS -->
+          </div>
+        </section>
+
+        <!-- 2. ACTIVE UTILITY DOCUMENTATION ARTICLE -->
+        <section id="doc-section" class="doc-section" aria-live="polite" hidden>
+          <article id="doc-article" class="doc-article">
+            <!-- Populated dynamically by ES6 JS -->
+          </article>
+        </section>
+
+        <!-- 3. PUBLISH / UPLOAD STUDIO (Cloud Live, Local Draft & Static data.js Export) -->
+        <section id="publish-section" class="publish-section" aria-labelledby="publish-heading" hidden>
+          <div class="proposal-banner">
+            <div class="proposal-banner-copy">
+              <p class="hero-kicker">Publish &amp; Upload Studio</p>
+              <h2 id="publish-heading" class="section-heading-lg">Add, Upload &amp; Manage Utilities</h2>
+              <p id="pub-auth-status" class="section-subheading">
+                Save local drafts, export static code for data.js, or sign in as Admin to publish live to all devices.
+              </p>
+            </div>
+            <div class="proposal-banner-actions">
+              <button type="button" id="pub-admin-login-btn" class="btn-primary">
+                Login as Admin
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-tabs-bar" role="tablist" aria-label="Studio workspace tabs">
+            <button type="button" id="pub-tab-create" class="wireframe-tab is-active" role="tab" aria-selected="true" aria-controls="pub-panel-create">
+              Create / Upload Tool
+            </button>
+            <button type="button" id="pub-tab-manage" class="wireframe-tab" role="tab" aria-selected="false" aria-controls="pub-panel-manage">
+              Manage Catalog &amp; JSON
+            </button>
+            <button type="button" id="pub-tab-inbox" class="wireframe-tab" role="tab" aria-selected="false" aria-controls="pub-panel-inbox" hidden>
+              Admin Inquiries Inbox
+            </button>
+          </div>
+
+          <!-- TAB A: CREATE / EDIT FORM -->
+          <div id="pub-panel-create" role="tabpanel" aria-labelledby="pub-tab-create">
+            <form id="publish-tool-form" class="inquiry-form" novalidate>
+              <div class="pub-section-head">
+                <h3 id="pub-form-heading">Publish a New Utility</h3>
+                <button type="button" id="pub-reset-btn" class="text-action-btn">Clear Editor</button>
+              </div>
+
+              <div class="form-row-triple">
+                <div class="form-field">
+                  <label for="pub-title" class="form-label">Tool Name <span class="required-mark">*</span></label>
+                  <input id="pub-title" type="text" class="form-control" placeholder="e.g. WinFix Repair Kit" required />
+                </div>
+                <div class="form-field">
+                  <label for="pub-slug" class="form-label">URL Slug ID <span class="required-mark">*</span></label>
+                  <input id="pub-slug" type="text" class="form-control font-mono" placeholder="winfix-repair-kit" required />
+                </div>
+                <div class="form-field">
+                  <label for="pub-version" class="form-label">Version</label>
+                  <input id="pub-version" type="text" class="form-control font-mono" placeholder="v1.0.0" value="v1.0.0" />
+                </div>
+              </div>
+
+              <div class="form-row-triple">
+                <div class="form-field">
+                  <label for="pub-category" class="form-label">Category</label>
+                  <input id="pub-category" list="pub-category-list" class="form-control" value="Fixing &amp; Repair" />
+                  <datalist id="pub-category-list">
+                    <option value="Fixing &amp; Repair"></option>
+                    <option value="Modding &amp; Patching"></option>
+                    <option value="Kernel &amp; Telemetry"></option>
+                    <option value="Media &amp; Streams"></option>
+                    <option value="Networking &amp; IPC"></option>
+                    <option value="Security &amp; Crypto"></option>
+                  </datalist>
+                </div>
+                <div class="form-field">
+                  <label for="pub-type" class="form-label">Utility Type</label>
+                  <input id="pub-type" list="pub-type-list" class="form-control" value="CLI Utility" />
+                  <datalist id="pub-type-list">
+                    <option value="CLI Utility"></option>
+                    <option value="Desktop Tool"></option>
+                    <option value="Modding Utility"></option>
+                    <option value="Fix / Patcher"></option>
+                    <option value="System Daemon"></option>
+                    <option value="Media Pipeline"></option>
+                    <option value="Benchmark Tool"></option>
+                    <option value="Security Module"></option>
+                  </datalist>
+                </div>
+                <div class="form-field">
+                  <label for="pub-runtime" class="form-label">Runtime / Requirement</label>
+                  <input id="pub-runtime" type="text" class="form-control" placeholder="Windows 10/11 x64 / .NET 8" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="pub-tagline" class="form-label">One-Line Tagline <span class="required-mark">*</span></label>
+                <input id="pub-tagline" type="text" class="form-control" maxlength="240" placeholder="One concise sentence explaining what this utility fixes, mods, or automates." required />
+              </div>
+
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <span class="form-label">Languages / Interfaces</span>
+                  <div class="radio-group">
+                    <label class="radio-option"><input type="checkbox" name="pub-lang" value="CLI" checked /><span>CLI</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-lang" value="Rust" /><span>Rust</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-lang" value="Python" /><span>Python</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-lang" value="C++" /><span>C++</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-lang" value="TypeScript" /><span>TypeScript</span></label>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Supported Platforms</span>
+                  <div class="radio-group">
+                    <label class="radio-option"><input type="checkbox" name="pub-platform" value="Windows" checked /><span>Windows</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-platform" value="Linux" checked /><span>Linux</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-platform" value="macOS" /><span>macOS</span></label>
+                    <label class="radio-option"><input type="checkbox" name="pub-platform" value="Web" /><span>Web</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="pub-tags" class="form-label">Filter Tags (comma-separated, max 10)</label>
+                <input id="pub-tags" type="text" class="form-control font-mono" placeholder="Repair, Registry, Mod-Loader, Portable" />
+              </div>
+
+              <!-- Download & Release Links -->
+              <div class="pub-divider-heading">Release &amp; Download Package</div>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-download-url" class="form-label">Download URL (HTTPS or /downloads/file.zip)</label>
+                  <input id="pub-download-url" type="url" class="form-control font-mono" placeholder="https://github.com/user/repo/releases/latest/download/tool.zip" />
+                </div>
+                <div class="form-field">
+                  <label for="pub-repo-url" class="form-label">Source Repo / Release Notes URL</label>
+                  <input id="pub-repo-url" type="url" class="form-control font-mono" placeholder="https://github.com/user/repo" />
+                </div>
+              </div>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-file-size" class="form-label">Package Size</label>
+                  <input id="pub-file-size" type="text" class="form-control font-mono" placeholder="14.2 MB" />
+                </div>
+                <div class="form-field">
+                  <label for="pub-sha256" class="form-label">SHA-256 Checksum (optional)</label>
+                  <input id="pub-sha256" type="text" class="form-control font-mono" placeholder="e3b0c44298fc1c149afbf4c8996fb924..." />
+                </div>
+              </div>
+
+              <!-- Dual-Audience Documentation -->
+              <div class="pub-divider-heading">Dual-Audience Documentation</div>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-plain-summary" class="form-label">Plain-Language Overview <span class="required-mark">*</span></label>
+                  <textarea id="pub-plain-summary" class="form-control form-textarea" rows="3" placeholder="Explain clearly in everyday English what problem this tool solves..." required></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="pub-tech-summary" class="form-label">Technical Architecture Summary</label>
+                  <textarea id="pub-tech-summary" class="form-control form-textarea" rows="3" placeholder="Describe internals, APIs, patching strategy, safety backups, or memory model..."></textarea>
+                </div>
+              </div>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-takeaways" class="form-label">Key Takeaways (one per line, for Reviewers)</label>
+                  <textarea id="pub-takeaways" class="form-control form-textarea" rows="3" placeholder="Creates an automatic backup before patching&#10;Runs portable with zero installation&#10;Restores defaults with one rollback command"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="pub-steps" class="form-label">How It Works / Execution Steps (one per line)</label>
+                  <textarea id="pub-steps" class="form-control form-textarea" rows="3" placeholder="Scans target install folder and validates file hashes&#10;Creates timestamped rollback snapshot&#10;Applies patch and verifies output checksum"></textarea>
+                </div>
+              </div>
+
+              <!-- CLI Command & Flag Builder -->
+              <div class="pub-divider-heading">Command &amp; Live CLI Flag Builder</div>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-base-cmd" class="form-label">Base Command</label>
+                  <input id="pub-base-cmd" type="text" class="form-control font-mono" placeholder="winfix repair" />
+                </div>
+                <div class="form-field">
+                  <label for="pub-cli-cmd" class="form-label">Full Default Example Command</label>
+                  <input id="pub-cli-cmd" type="text" class="form-control font-mono" placeholder="winfix repair --dry-run --backup ./bak" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <div class="form-label-row">
+                  <span class="form-label">Interactive CLI Flags</span>
+                  <button type="button" id="pub-add-flag-btn" class="text-action-btn">+ Add Flag</button>
+                </div>
+                <div id="pub-flags-rows" class="pub-dynamic-list"></div>
+              </div>
+
+              <div class="form-field">
+                <div class="form-label-row">
+                  <span class="form-label">Performance Benchmarks (optional)</span>
+                  <button type="button" id="pub-add-bench-btn" class="text-action-btn">+ Add Benchmark</button>
+                </div>
+                <div id="pub-bench-rows" class="pub-dynamic-list"></div>
+              </div>
+
+              <!-- Code Snippets -->
+              <div class="pub-divider-heading">Code Snippets (fill any language tabs you want)</div>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-snip-cli" class="form-label">CLI / Bash Snippet</label>
+                  <textarea id="pub-snip-cli" class="form-control form-textarea font-mono" rows="3" placeholder="# Run repair in preview mode&#10;winfix repair --dry-run"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="pub-snip-python" class="form-label">Python Snippet</label>
+                  <textarea id="pub-snip-python" class="form-control form-textarea font-mono" rows="3" placeholder="Optional Python usage or script snippet..."></textarea>
+                </div>
+              </div>
+              <div class="form-row-triple">
+                <div class="form-field">
+                  <label for="pub-snip-rust" class="form-label">Rust Snippet</label>
+                  <textarea id="pub-snip-rust" class="form-control form-textarea font-mono" rows="2" placeholder="Optional Rust snippet..."></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="pub-snip-cpp" class="form-label">C++ Snippet</label>
+                  <textarea id="pub-snip-cpp" class="form-control form-textarea font-mono" rows="2" placeholder="Optional C++ snippet..."></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="pub-snip-ts" class="form-label">TypeScript Snippet</label>
+                  <textarea id="pub-snip-ts" class="form-control form-textarea font-mono" rows="2" placeholder="Optional TypeScript snippet..."></textarea>
+                </div>
+              </div>
+
+              <!-- Simulator Output -->
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="pub-sim-label" class="form-label">Simulator Preset Label</label>
+                  <input id="pub-sim-label" type="text" class="form-control font-mono" placeholder="winfix Dry Run" />
+                </div>
+                <div class="form-field">
+                  <label for="pub-sim-logs" class="form-label">Simulated Terminal Logs (one line per step)</label>
+                  <textarea id="pub-sim-logs" class="form-control font-textarea font-mono" rows="2" placeholder="[SCAN] Checking target files...&#10;[DONE] Verified 0 errors (EXIT 0)."></textarea>
+                </div>
+              </div>
+
+              <label class="flag-toggle-label">
+                <input type="checkbox" id="pub-is-published" checked />
+                <span>Visible publicly in catalog when published to Cloud</span>
+              </label>
+
+              <!-- ALL 3 PUBLISHING ACTIONS -->
+              <div class="pub-actions-bar">
+                <div class="pub-actions-group">
+                  <button type="button" id="pub-export-js-btn" class="btn-secondary" title="Download an ES6 object to paste into src/js/data.js">
+                    Export for data.js
+                  </button>
+                  <button type="button" id="pub-copy-js-btn" class="btn-secondary">
+                    Copy data.js
+                  </button>
+                  <button type="button" id="pub-save-local-btn" class="btn-secondary" title="Save immediately to this browser's localStorage">
+                    Save Local Draft
+                  </button>
+                </div>
+                <button type="submit" id="pub-save-cloud-btn" class="btn-primary">
+                  Publish Live to Cloud
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB B: MANAGE EXISTING TOOLS & JSON BACKUP -->
+          <div id="pub-panel-manage" class="proposal-card" role="tabpanel" aria-labelledby="pub-tab-manage" hidden>
+            <div class="pub-section-head">
+              <div>
+                <h3>Catalog Manager &amp; Backup</h3>
+                <p class="section-subheading">Edit, delete, promote local drafts to Cloud, or export/import JSON.</p>
+              </div>
+              <div class="pub-actions-group">
+                <label class="btn-secondary pub-import-label">
+                  Import JSON
+                  <input id="pub-import-json-input" type="file" accept=".json,application/json" hidden />
+                </label>
+                <button type="button" id="pub-export-all-json-btn" class="btn-secondary">
+                  Export All (.json)
+                </button>
+              </div>
+            </div>
+            <div id="pub-manage-list" class="pub-manage-list"></div>
+          </div>
+
+          <!-- TAB C: ADMIN CLOUD INQUIRIES INBOX -->
+          <div id="pub-panel-inbox" class="proposal-card" role="tabpanel" aria-labelledby="pub-tab-inbox" hidden>
+            <div class="pub-section-head">
+              <div>
+                <h3>Cloud Inquiries Inbox</h3>
+                <p class="section-subheading">User-submitted tool requests, bug reports, and documentation questions.</p>
+              </div>
+              <button type="button" id="pub-refresh-inbox-btn" class="btn-secondary">Refresh Inbox</button>
+            </div>
+            <div id="pub-inbox-list" class="inquiry-log-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. PROJECT PROPOSAL & ARCHITECTURE BRIEF (All 8 PDF Sections) -->
+        <section id="proposal-section" class="proposal-section" aria-labelledby="proposal-heading" hidden>
+          <div class="proposal-banner">
+            <div class="proposal-banner-copy">
+              <p class="hero-kicker">Neway Challenge Academy · Project Proposal</p>
+              <h2 id="proposal-heading" class="section-heading-lg">
+                High-Performance Systems &amp; Developer Documentation Web Platform
+              </h2>
+              <p class="proposal-subtitle">
+                01. Project Title: Design &amp; Development of an Interactive Technical Documentation &amp; Developer Hub
+              </p>
+              <p class="section-subheading">
+                Prepared by Samuel Alamirew · Grade &amp; Section: 12 D · Submission Date: October 15, 2026
+              </p>
+            </div>
+            <div class="proposal-banner-actions">
+              <button type="button" id="download-report-btn" class="btn-secondary">
+                Download Implementation Report (.md)
+              </button>
+              <button type="button" id="proposal-to-docs-btn" class="btn-primary">
+                Inspect Live Utilities
+              </button>
+            </div>
+          </div>
+
+          <div class="proposal-grid">
+            <article class="proposal-card">
+              <h3>02. Executive Summary</h3>
+              <p>
+                <strong>The Goal:</strong> Build a specialized web platform designed specifically to showcase, document, and test low-level system utilities and developer tools.
+              </p>
+              <p>
+                <strong>Why It Matters:</strong> Most developer sites are static landing pages with generic links. This project builds an interactive portal that makes complex systems code readable, searchable, and accessible directly through a modern web interface.
+              </p>
+            </article>
+
+            <article class="proposal-card">
+              <h3>03. Statement of the Problem</h3>
+              <ul class="proposal-list">
+                <li>Low-level system tools, CLI applications, and performance utilities are notoriously difficult to showcase clearly to non-technical users and reviewers.</li>
+                <li>Standard portfolio sites fail because they lack proper code documentation layouts, fast search filters, and technical structure, making it hard for visitors to understand what the tools actually do or how they operate.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="proposal-grid">
+            <article class="proposal-card">
+              <h3>04. Project Objectives</h3>
+              <ul class="proposal-list">
+                <li><strong>Technical UI/UX Design:</strong> High-contrast dark-mode aesthetics, clean code blocks, and readable typography with WCAG AA legibility.</li>
+                <li><strong>Interactive Architecture:</strong> Instant client-side search and tag-based filtering so visitors sort rapidly through system tools and utilities.</li>
+                <li><strong>Responsive Layout:</strong> Seamless scaling across mobile devices, tablets, and desktop screens via CSS Grid and Flexbox.</li>
+              </ul>
+            </article>
+
+            <article class="proposal-card">
+              <h3>05. Proposed Scope &amp; Core Features</h3>
+              <ol class="proposal-feature-list">
+                <li class="proposal-feature-item">
+                  <div>
+                    <strong>Command Reference &amp; Documentation Hub:</strong> Structured dual-audience breakdowns and live CLI flag builders.
+                  </div>
+                  <button type="button" class="text-action-btn proposal-jump-btn" data-jump="docs">Open Docs &rarr;</button>
+                </li>
+                <li class="proposal-feature-item">
+                  <div>
+                    <strong>Dynamic Search &amp; Filter Bar:</strong> Instant Vanilla ES6 filtering by language, category, utility type, and tags.
+                  </div>
+                  <button type="button" class="text-action-btn proposal-jump-btn" data-jump="search">Focus Search &rarr;</button>
+                </li>
+                <li class="proposal-feature-item">
+                  <div>
+                    <strong>Interactive Code Snippet Containers:</strong> Zero-dependency syntax-highlighted blocks with line numbers and clipboard copy.
+                  </div>
+                  <button type="button" class="text-action-btn proposal-jump-btn" data-jump="snippets">View Snippets &rarr;</button>
+                </li>
+                <li class="proposal-feature-item">
+                  <div>
+                    <strong>Interactive Inquiry Portal:</strong> Validated feedback &amp; tool-request form with cloud sync and local export.
+                  </div>
+                  <button type="button" class="text-action-btn proposal-jump-btn" data-jump="inquiry">Open Portal &rarr;</button>
+                </li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="proposal-card">
+            <h3>06. Tools and Technologies (Tech Stack)</h3>
+            <div class="stack-grid stack-grid-4">
+              <div class="stack-item">
+                <span class="stack-name">HTML5</span>
+                <span class="stack-detail">Semantic markup tags for landmark document structure, accessible tables, and ARIA live feedback.</span>
+              </div>
+              <div class="stack-item">
+                <span class="stack-name">CSS3</span>
+                <span class="stack-detail">Custom styling utilizing CSS Grid, Flexbox, custom variables, tabular numerals, and media queries.</span>
+              </div>
+              <div class="stack-item">
+                <span class="stack-name">JavaScript (Vanilla ES6)</span>
+                <span class="stack-detail">Dynamic search filtering, DOM rendering, flag builder, syntax tokenizer, and form validation.</span>
+              </div>
+              <div class="stack-item">
+                <span class="stack-name">Firebase Auth &amp; Firestore</span>
+                <span class="stack-detail">Role-based admin publishing, Google/GitHub sign-in, synced bookmarks, and cloud inquiry inbox.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proposal-card">
+            <h3>07. Action Plan &amp; Timeline</h3>
+            <div class="timeline-grid">
+              <div class="timeline-step">
+                <span class="timeline-phase">Week 1 · Requirements</span>
+                <h4>Requirements &amp; Wireframing</h4>
+                <p>Define information architecture for technical documentation and sketch layout wireframes.</p>
+              </div>
+              <div class="timeline-step">
+                <span class="timeline-phase">Week 2 · Front-End Core</span>
+                <h4>Front-End Structure &amp; CSS System</h4>
+                <p>Write semantic HTML5 pages and code custom CSS rules for layouts, typography, and dark mode themes.</p>
+              </div>
+              <div class="timeline-step">
+                <span class="timeline-phase">Week 3 · Interactivity</span>
+                <h4>JavaScript Interactivity</h4>
+                <p>Program the interactive search filter, dynamic tag sorting, publish studio, and form validation.</p>
+              </div>
+              <div class="timeline-step">
+                <span class="timeline-phase">Week 4 · Verification</span>
+                <h4>Testing, Security &amp; Deployment</h4>
+                <p>Perform cross-browser compatibility checks, Firestore security rules auditing, and final documentation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="proposal-card">
+            <div class="wireframe-header">
+              <div>
+                <h3>08. Expected Deliverables &amp; UI Wireframe Blueprints</h3>
+                <p class="section-subheading">
+                  Inspect interactive layout blueprints across desktop, tablet, and mobile viewports or export the final implementation report.
+                </p>
+              </div>
+              <div class="wireframe-tabs" role="tablist" aria-label="Wireframe viewport blueprints">
+                <button type="button" class="wireframe-tab is-active" role="tab" aria-selected="true" data-wf-viewport="desktop">
+                  Desktop (1440px)
+                </button>
+                <button type="button" class="wireframe-tab" role="tab" aria-selected="false" data-wf-viewport="tablet">
+                  Tablet (960px)
+                </button>
+                <button type="button" class="wireframe-tab" role="tab" aria-selected="false" data-wf-viewport="mobile">
+                  Mobile (375px)
+                </button>
+              </div>
+            </div>
+
+            <div class="deliverables-grid">
+              <div class="stack-item">
+                <span class="stack-name">1. Complete Source Code</span>
+                <span class="stack-detail">Modular semantic HTML5, custom CSS3 design system, ES6 JavaScript modules, and Firestore rules.</span>
+              </div>
+              <div class="stack-item">
+                <span class="stack-name">2. UI Wireframe Blueprints</span>
+                <span class="stack-detail">Interactive layout schematics below detailing grid tracks, drawers, and responsive adaptation rules.</span>
+              </div>
+              <div class="stack-item">
+                <span class="stack-name">3. Summary &amp; Walkthrough Report</span>
+                <span class="stack-detail">Full repository README.md walkthrough plus one-click Markdown report download above.</span>
+              </div>
+            </div>
+
+            <div class="wireframe-workspace">
+              <div id="wireframe-svg-mount" class="wireframe-svg-mount"></div>
+
+              <div class="wireframe-zone-card" aria-live="polite">
+                <p class="card-kicker" id="wireframe-zone-viewport">Desktop Blueprint · 1440px Grid</p>
+                <h4 id="wireframe-zone-title" class="layer-card-title">Main Documentation Viewport</h4>
+                <p id="wireframe-zone-spec" class="layer-card-desc">
+                  Select any region in the wireframe schematic to inspect its layout grid tracks, responsive breakpoints, and accessibility behaviors.
+                </p>
+                <div class="wireframe-zone-meta">
+                  <div>
+                    <span class="filter-label">Layout Rule</span>
+                    <p id="wireframe-zone-grid" class="wireframe-meta-val">minmax(0, 1fr) center column</p>
+                  </div>
+                  <div>
+                    <span class="filter-label">Responsive &amp; A11y</span>
+                    <p id="wireframe-zone-a11y" class="wireframe-meta-val">Skip link target, 65ch prose measure</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. INQUIRY & TOOL REQUEST PORTAL -->
+        <section id="inquiry-section" class="inquiry-section" aria-labelledby="inquiry-heading" hidden>
+          <div class="inquiry-header">
+            <p class="hero-kicker">Interactive Inquiry Portal</p>
+            <h2 id="inquiry-heading" class="section-heading-lg">Feedback, Bug Reports &amp; Utility Requests</h2>
+            <p class="section-subheading">
+              Submit technical questions, propose new CLI flags, or request a new fixing/modding utility. All fields validate live and can be exported as JSON or Markdown.
+            </p>
+          </div>
+
+          <div class="inquiry-grid">
+            <form id="inquiry-form" class="inquiry-form" novalidate>
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="inq-name" class="form-label">Full Name <span class="required-mark">*</span></label>
+                  <input id="inq-name" name="name" type="text" class="form-control" placeholder="Samuel Alamirew" required minlength="2" />
+                  <p id="err-name" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="inq-email" class="form-label">Email Address <span class="required-mark">*</span></label>
+                  <input id="inq-email" name="email" type="email" class="form-control" placeholder="developer@domain.com" required />
+                  <p id="err-email" class="field-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-row-dual">
+                <div class="form-field">
+                  <label for="inq-type" class="form-label">Inquiry Type <span class="required-mark">*</span></label>
+                  <select id="inq-type" name="inquiryType" class="form-control" required>
+                    <option value="">Select inquiry type...</option>
+                    <option value="Feature / Tool Request">Feature / Tool Request</option>
+                    <option value="Documentation Clarification">Documentation Clarification</option>
+                    <option value="CLI Flag / Bug Report">CLI Flag / Bug Report</option>
+                    <option value="Security Architecture Review">Security Architecture Review</option>
+                  </select>
+                  <p id="err-type" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="inq-utility" class="form-label">Target Utility</label>
+                  <select id="inq-utility" name="utility" class="form-control">
+                    <option value="General Platform">General Platform</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <span class="form-label">Preferred Stack Context</span>
+                <div class="radio-group" role="radiogroup" aria-label="Preferred implementation language">
+                  <label class="radio-option">
+                    <input type="radio" name="language" value="CLI / Bash" checked />
+                    <span>CLI / Bash</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="language" value="Rust" />
+                    <span>Rust</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="language" value="Python" />
+                    <span>Python</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="language" value="C++" />
+                    <span>C++</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="language" value="TypeScript" />
+                    <span>TypeScript</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <div class="form-label-row">
+                  <label for="inq-message" class="form-label">Technical Specification or Feedback <span class="required-mark">*</span></label>
+                  <span id="inq-char-count" class="char-counter tabular-nums">0 / 600</span>
+                </div>
+                <textarea
+                  id="inq-message"
+                  name="message"
+                  class="form-control form-textarea"
+                  rows="5"
+                  maxlength="600"
+                  placeholder="Describe the tool request, command behavior, or documentation section you would like expanded (minimum 15 characters)..."
+                  required
+                ></textarea>
+                <p id="err-message" class="field-error" role="alert"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn-secondary">Clear Form</button>
+                <button type="submit" class="btn-primary">Validate &amp; Submit Inquiry</button>
+              </div>
+            </form>
+
+            <!-- Submission History & Export Panel -->
+            <aside class="inquiry-log-panel" aria-label="Saved inquiries">
+              <div class="log-panel-header">
+                <div>
+                  <h3 class="log-panel-title">Submission History</h3>
+                  <p id="inquiry-sync-note" class="log-panel-desc">Saved in browser storage for review and export.</p>
+                </div>
+                <button type="button" id="clear-inquiries-btn" class="text-action-btn" hidden>
+                  Clear Local
+                </button>
+              </div>
+
+              <div id="inquiry-log-list" class="inquiry-log-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- COMPLETE STRUCTURED FOOTER -->
+        <footer class="site-footer" role="contentinfo">
+          <div class="footer-left">
+            <span class="footer-brand">SysDoc Hub</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <nav class="footer-links" aria-label="Footer navigation">
+              <a href="#overview" data-footer-nav="overview">Catalog</a>
+              <a href="#docs" data-footer-nav="docs">Docs</a>
+              <a href="#publish" data-footer-nav="publish">Publish</a>
+              <a href="#proposal" data-footer-nav="proposal">Proposal</a>
+              <a href="#inquiry" data-footer-nav="inquiry">Request</a>
+            </nav>
+          </div>
+          <div class="footer-right">
+            <span>Neway Challenge Academy · Samuel Alamirew</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="footer-shortcuts"><kbd>/</kbd> Search · <kbd>Esc</kbd> Close</span>
+            <button type="button" id="back-to-top-btn" class="text-action-btn">Top &uarr;</button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- RIGHT INSPECTOR: CLI SIMULATOR & ARCHITECTURE DIAGRAM -->
+      <aside id="inspector-panel" class="inspector-panel" aria-label="Interactive CLI simulator and architecture diagram">
+        <div class="inspector-header">
+          <div class="inspector-tabs" role="tablist" aria-label="Workbench modes">
+            <button
+              type="button"
+              id="tab-simulator"
+              class="inspector-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-simulator"
+            >
+              CLI Simulator
+            </button>
+            <button
+              type="button"
+              id="tab-diagram"
+              class="inspector-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-diagram"
+            >
+              Architecture Map
+            </button>
+          </div>
+
+          <div class="inspector-header-actions">
+            <button
+              type="button"
+              id="audio-toggle-btn"
+              class="icon-btn"
+              aria-pressed="false"
+              title="Toggle subtle UI audio feedback"
+              aria-label="Toggle audio feedback"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="close-inspector-btn"
+              class="icon-btn"
+              aria-label="Collapse workbench panel"
+              title="Close workbench panel"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: CLI SIMULATOR -->
+        <div id="panel-simulator" class="inspector-body" role="tabpanel" aria-labelledby="tab-simulator">
+          <div class="sim-preset-bar">
+            <span class="filter-label">Quick Presets</span>
+            <div id="sim-presets" class="sim-preset-grid"></div>
+          </div>
+
+          <div class="sim-progress-card">
+            <div class="sim-progress-meta">
+              <span id="sim-status-text">Ready for command</span>
+              <span id="sim-pct-text" class="tabular-nums">0%</span>
+            </div>
+            <div class="sim-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sim-progressbar">
+              <div id="sim-progress-fill" class="sim-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="sim-terminal-output" class="sim-terminal-output" aria-live="polite">
+            <div class="term-line term-info">[INIT] SysDoc CLI Workbench ready.</div>
+            <div class="term-line term-muted">Type "help", "list", use Up/Down arrows for history, or select a preset above.</div>
+          </div>
+
+          <form id="sim-command-form" class="sim-input-bar">
+            <span class="sim-prompt" aria-hidden="true">sys-sim&gt;</span>
+            <label for="sim-command-input" class="sr-only">Enter simulated CLI command</label>
+            <input
+              id="sim-command-input"
+              type="text"
+              class="sim-input"
+              placeholder="sysprobe --help"
+              autocomplete="off"
+            />
+            <button type="submit" class="sim-run-btn">Run</button>
+          </form>
+        </div>
+
+        <!-- TAB 2: INTERACTIVE ARCHITECTURE MAP -->
+        <div id="panel-diagram" class="inspector-body" role="tabpanel" aria-labelledby="tab-diagram" hidden>
+          <p class="diagram-hint">Select any subsystem layer to inspect data flow, isolation boundaries, and IPC protocols.</p>
+
+          <div class="diagram-svg-wrap">
+            <svg viewBox="0 0 360 320" class="arch-svg" role="img" aria-label="SysDoc Hub 5-layer systems architecture diagram">
+              <g class="arch-layer is-selected" data-layer="layer-1" tabindex="0" role="button" aria-label="Layer 1: Client Interface Layer">
+                <rect x="20" y="16" width="320" height="44" rx="6" class="arch-box"></rect>
+                <text x="180" y="36" text-anchor="middle" class="arch-title">1. Client Interface Layer</text>
+                <text x="180" y="50" text-anchor="middle" class="arch-sub">Semantic HTML5 · ES6 Workbench · CLI TUI</text>
+              </g>
+              <line x1="180" y1="60" x2="180" y2="74" class="arch-connector"></line>
+              <g class="arch-layer" data-layer="layer-2" tabindex="0" role="button" aria-label="Layer 2: Command Dispatcher">
+                <rect x="20" y="74" width="320" height="44" rx="6" class="arch-box"></rect>
+                <text x="180" y="94" text-anchor="middle" class="arch-title">2. Command &amp; IPC Dispatcher</text>
+                <text x="180" y="108" text-anchor="middle" class="arch-sub">Typed Flag Parser · JSON IPC · Signal Router</text>
+              </g>
+              <line x1="180" y1="118" x2="180" y2="132" class="arch-connector"></line>
+              <g class="arch-layer" data-layer="layer-3" tabindex="0" role="button" aria-label="Layer 3: Core Processing Engines">
+                <rect x="20" y="132" width="320" height="48" rx="6" class="arch-box"></rect>
+                <text x="180" y="152" text-anchor="middle" class="arch-title">3. Core Systems &amp; Media Engines</text>
+                <text x="180" y="168" text-anchor="middle" class="arch-sub">sysprobe · streammux · tilescale · procwatch</text>
+              </g>
+              <line x1="180" y1="180" x2="180" y2="194" class="arch-connector"></line>
+              <g class="arch-layer" data-layer="layer-4" tabindex="0" role="button" aria-label="Layer 4: Security Sandbox">
+                <rect x="20" y="194" width="320" height="44" rx="6" class="arch-box"></rect>
+                <text x="180" y="214" text-anchor="middle" class="arch-title">4. Security &amp; Isolation Sandbox</text>
+                <text x="180" y="228" text-anchor="middle" class="arch-sub">loopauth · vaultseal · Read-Only Snapshots</text>
+              </g>
+              <line x1="180" y1="238" x2="180" y2="252" class="arch-connector"></line>
+              <g class="arch-layer" data-layer="layer-5" tabindex="0" role="button" aria-label="Layer 5: Native OS Kernel">
+                <rect x="20" y="252" width="320" height="48" rx="6" class="arch-box"></rect>
+                <text x="180" y="272" text-anchor="middle" class="arch-title">5. Native OS &amp; Hardware Layer</text>
+                <text x="180" y="288" text-anchor="middle" class="arch-sub">eBPF / /proc · FFmpeg · DPAPI · 127.0.0.1</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="layer-inspector-card" class="layer-inspector-card">
+            <h3 id="layer-card-title" class="layer-card-title">1. Client Interface Layer</h3>
+            <p id="layer-card-desc" class="layer-card-desc">
+              Handles visual controls, interactive flag builders, and documentation views. Operates strictly in local memory and dispatches validated requests to the command layer.
+            </p>
+            <div class="layer-card-meta">
+              <span>Boundary: <strong id="layer-card-boundary">User Space</strong></span>
+              <span>Protocol: <strong id="layer-card-protocol">JSON IPC / DOM</strong></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SIGN IN / ADMIN AUTH MODAL -->
+    <div id="auth-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+      <div class="auth-modal">
+        <div class="auth-modal-header">
+          <div>
+            <p class="hero-kicker">Account Access</p>
+            <h2 id="auth-modal-title" class="auth-modal-title">Sign in to SysDoc Hub</h2>
+            <p class="auth-modal-sub">Sync saved tools and send requests directly to the admin inbox.</p>
+          </div>
+          <button type="button" id="auth-modal-close" class="icon-btn" aria-label="Close sign-in dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="auth-modal-feedback" class="auth-feedback" role="alert" hidden></div>
+
+        <div id="auth-verify-wrap" class="auth-verify-wrap" hidden>
+          <button type="button" id="auth-verify-email-btn" class="btn-secondary auth-full-btn">
+            Send Email Verification Link
+          </button>
+        </div>
+
+        <!-- User OAuth Providers: Google & GitHub -->
+        <div class="auth-oauth-stack">
+          <button type="button" id="auth-google-btn" class="auth-provider-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <button type="button" id="auth-github-btn" class="auth-provider-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>Continue with GitHub</span>
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <!-- Login as Admin right beneath Google & GitHub -->
+        <button
+          type="button"
+          id="auth-admin-toggle-btn"
+          class="auth-admin-toggle-btn"
+          aria-expanded="false"
+          aria-controls="auth-admin-panel"
+        >
+          <span>Login as Admin</span>
+          <span class="auth-admin-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+
+        <div id="auth-admin-panel" class="auth-admin-panel" hidden>
+          <p class="auth-admin-note">
+            New devices require administrator credentials before unlocking live tool publishing, edits, and the inquiry inbox.
+          </p>
+          <form id="auth-admin-form" class="auth-admin-form" novalidate>
+            <div class="form-field">
+              <label for="admin-email-input" class="form-label">Admin Email</label>
+              <input
+                id="admin-email-input"
+                type="email"
+                class="form-control"
+                placeholder="admin@domain.com"
+                autocomplete="username"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="admin-pass-input" class="form-label">Admin Password</label>
+              <input
+                id="admin-pass-input"
+                type="password"
+                class="form-control"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <label class="flag-toggle-label">
+              <input type="checkbox" id="admin-remember-input" />
+              <span>Keep admin signed in on this device</span>
+            </label>
+            <button type="submit" class="btn-primary auth-full-btn">
+              Sign In as Admin
+            </button>
+          </form>
+          <button type="button" id="auth-admin-google-btn" class="text-action-btn auth-admin-alt-btn">
+            Or authenticate admin account via Google &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

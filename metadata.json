@@ -1,0 +1,6 @@
+{
+  "name": "SysDoc Hub // Systems & Developer Documentation Platform",
+  "description": "High-contrast interactive technical documentation, CLI flag builder, code workbench, and inquiry portal for low-level systems and developer utilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
